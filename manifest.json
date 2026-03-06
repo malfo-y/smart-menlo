@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Menlo",
+  "version": "2.0",
+  "description": "접속에 실패한 사이트를 자동으로 Menlo Security URL로 리디렉션합니다.",
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "force-menlo-redirect": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z",
+        "mac": "Command+MacCtrl+Z"
+      },
+      "description": "현재 페이지를 강제로 Menlo Security를 통해 다시 로드합니다"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Smart Menlo",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

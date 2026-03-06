@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Menlo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="assets/icon48.png" alt="Smart Menlo Icon">
+      <h3>Smart Menlo</h3>
+    </div>
+    <div class="content">
+      <p>웹사이트 접속 실패 시, 자동으로 Menlo Security를 통해 재접속합니다.</p>
+      <div class="shortcut-info">
+        <p><strong>단축키:</strong> <kbd>⌘+⌃+Z</kbd> (Mac) / <kbd>Ctrl+Shift+Z</kbd> (Windows/Linux)</p>
+        <p class="shortcut-desc">현재 페이지를 강제로 Menlo Security를 통해 다시 로드합니다.</p>
+      </div>
+      <div class="force-list-panel">
+        <p class="force-list-title">항상 Menlo 목록</p>
+        <p class="force-list-help">여기에 추가한 도메인이나 URL은 접속 실패와 무관하게 항상 Menlo를 통해 엽니다.</p>
+        <div class="force-list-form">
+          <input type="text" id="newUrlInput" placeholder="예: example.com 또는 example.com/docs">
+          <button type="button" id="addUrlBtn">추가</button>
+        </div>
+        <div id="messageArea" class="message-area" aria-live="polite"></div>
+        <div id="forceMenloList" class="force-list"></div>
+      </div>
+    </div>
+    <div class="action">
+      <label class="switch">
+        <input type="checkbox" id="toggleSwitch">
+        <span class="slider round"></span>
+      </label>
+      <span id="switchStatus">비활성화</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
